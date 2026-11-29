@@ -101,6 +101,27 @@ select option{background:#111;color:#fafafa}
 .ct.p .h>div:first-child,.ct.p .l>div:first-child{grid-column:1/-1}
 }
 @media print{header,.actions,.note,.chips,.sw{display:none!important}body{background:#fff;color:#000}}
+ /* Tabele */
+.ct .h,.ct .l,.ct.b .h,.ct.b .l{grid-template-columns:minmax(0,1fr) 68px 96px 52px;align-items:stretch}
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 58px 36px 96px 44px}
+.ct.p .h:not(:has(>:nth-child(5))),.ct.p .l:not(:has(>:nth-child(5))){grid-template-columns:minmax(0,1fr) 48px 96px 52px}
+.ct .h>div,.ct .l>div{grid-column:auto!important;display:flex;align-items:center;justify-content:center;text-align:center!important;min-width:0;padding:4px 2px!important}
+.ct .h>div+div,.ct .l>div+div{border-left:1px solid var(--line)}
+.ct .h>div:first-child,.ct .l>div:first-child{justify-content:flex-start;text-align:left!important;padding-left:8px!important}
+.ct .h>div{font-size:10px;letter-spacing:0;line-height:1.2;text-transform:none}
+.ct .l>div{font-size:13px;line-height:1.25;min-height:44px}
+.ct .qty{border:0;gap:0}
+.ct .qty button{width:30px;height:36px;flex:none}
+.ct input,.ct .priceinp{font-size:16px;text-align:center;height:34px;padding:0 2px}
+.ct .fr{background:var(--sub)}
+@media(max-width:560px){
+main{padding:8px}
+.sheet:has(.ct){padding:6px}
+header{gap:4px;padding:8px}
+nav{gap:0}
+nav button{padding:0 6px;font-size:12px}
+.logo{height:16px!important;width:94px!important}
+}
 </style>
 </head>
 <body>
