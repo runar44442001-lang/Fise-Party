@@ -246,7 +246,9 @@ function form(){
     if(k==="r"){cur.r=+e.value}else if(["p","pp","a"].includes(k)){cur[k]=+e.value}else cur[k]=e.value;
     if(k==="z"){delete cur.fr;form();return}
     if(k==="p"){cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}upd()});
-  document.querySelectorAll("[data-qi]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.qi]=Math.max(0,+e.value||0);upd()});
+  document.querySelectorAll("[data-fr]").forEach(e=>{
+    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value)};
+    e.onchange=()=>{if(e.value==="")e.value=FRIG[cur.z]?.[e.dataset.fr]??""}});
   document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;upd()});
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];upd()});
   document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];upd()});
