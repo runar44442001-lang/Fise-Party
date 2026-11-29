@@ -253,7 +253,7 @@ function form(){
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];upd()});
   document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];upd()});
   $("#sv").onclick=async()=>{const b=$("#sv");b.disabled=true;b.textContent="Se salvează…";try{await setDoc(doc(db,"fise",cur.id),JSON.parse(JSON.stringify(cur)));isNew=false;view="hist";render()}catch(e){alert("Nu s-a salvat: "+e.message);b.disabled=false;b.textContent="Salvează"}};
-  $("#dp").onclick=()=>{cur=JSON.parse(JSON.stringify(cur));cur.id=doc(fise).id;cur.n="";cur.s="";cur.a=500;isNew=true;form();scrollTo(0,0)};
+  $("#dp").onclick=()=>{cur=JSON.parse(JSON.stringify(cur));cur.id=doc(fise).id;cur.n="";cur.s="";cur.a=500;delete cur.fr;isNew=true;form();scrollTo(0,0)};
   $("#bk").onclick=()=>{if(isNew)curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()};
   if($("#dl"))$("#dl").onclick=()=>{if(confirm("Ștergi această fișă?")){deleteDoc(doc(db,"fise",cur.id));curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()}};
   initFiles();
