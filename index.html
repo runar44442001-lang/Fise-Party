@@ -300,7 +300,7 @@ function initFiles(){
  renderFiles();
  document.querySelectorAll("[data-ff]").forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.ff,box=$("#fl-"+k),files=[...inp.files];inp.value="";
   for(const f of files){box.insertAdjacentHTML("beforeend",'<span class="note ld">Se încarcă…</span>');
-   try{const data=await toData(f);await setDoc(doc(filesCol),{fisaId:cur.id,field:k,name:f.name,type:data.slice(5,data.indexOf(";")),data,at:Date.now()})}catch(e){alert(f.name+": "+e.message)}
+   try{const data=await toData(f,inp.dataset.sc);;await setDoc(doc(filesCol),{fisaId:cur.id,field:k,name:f.name,type:data.slice(5,data.indexOf(";")),data,at:Date.now()})}catch(e){alert(f.name+": "+e.message)}
    box.querySelectorAll(".ld").forEach(x=>x.remove())}});
  document.querySelectorAll(".fls").forEach(b=>b.onclick=e=>{const d=e.target.dataset;if(d.fd){if(confirm("Ștergi fișierul?"))deleteDoc(doc(db,"fise_files",d.fd))}else if(d.open)lightbox(curFiles.find(f=>f.id===d.open))})}
  function scanFx(c){const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height),p=d.data,h=new Array(256).fill(0),n=p.length/4;
