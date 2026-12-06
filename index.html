@@ -190,7 +190,10 @@ $("#tN").onclick=()=>{cur=blank();isNew=true;view="form";render();scrollTo(0,0)}
 $("#tP").onclick=()=>{view="prices";render()};
 $("#tB").onclick=()=>{view="hist";render()};
 function dparts(d){const m=d.match(/^(\d{4})-(\d{2})-(\d{2})?/);return m?{y:+m[1],m:+m[2],day:m[3]?+m[3]:null}:{y:0,m:0,day:null}}
-function render(){if(view!=="form"&&unsubF){unsubF();unsubF=null;filesFor=null;curFiles=[]}$("#tH").classList.toggle("on",view==="hist");$("#tP").classList.toggle("on",view==="prices");$("#tE").classList.toggle("on",view==="earnings");$("#tN").classList.toggle("on",view==="form"&&isNew);view==="hist"?hist():view==="prices"?prices():view==="earnings"?earnings():form()}
+function render(){const fv=view==="form";if(!fv){flush();svSt=""}
+$("#tB").style.display=fv?"inline-flex":"none";$("nav").style.display=fv?"none":"flex";$("#sst").style.display=fv?"block":"none";setSt();
+if(!fv&&unsubF){unsubF();unsubF=null;filesFor=null;curFiles=[]}
+$("#tH").classList.toggle("on",view==="hist");$("#tP").classList.toggle("on",view==="prices");$("#tE").classList.toggle("on",view==="earnings");$("#tN").classList.toggle("on",fv&&isNew);view==="hist"?hist():view==="prices"?prices():view==="earnings"?earnings():form()}
 function prices(){const w=PR.wd,e=PR.we;
 $("#app").innerHTML=`<div class="sheet"><h3>PREȚURI PARTY</h3><table class="pt">
 <tr><th>TIP PARTY</th><th>PARTY WEEKDAY<span class="red">-20% REDUCERE FAȚĂ DE WEEKEND!</span></th><th>PARTY WEEKEND</th></tr>
