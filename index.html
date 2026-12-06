@@ -296,7 +296,7 @@ function form(){
   document.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{const k=e.dataset.k;
     if(k==="r"){cur.r=+e.value}else if(["p","pp","a"].includes(k)){cur[k]=+e.value}else cur[k]=e.value;
     if(k==="z"){delete cur.fr;queueSave();form();return}
-    if(k==="p"){cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}ch()});
+    if(k==="p"||k==="t"){if(k==="t"){delete cur.r;document.querySelector('[data-k="r"]').value=rent(cur)}cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}ch()});
   document.querySelectorAll("[data-fr]").forEach(e=>{
     e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value);queueSave()};
     e.onchange=()=>{if(e.value==="")e.value=FRIG[cur.z]?.[e.dataset.fr]??""}});
