@@ -124,6 +124,22 @@ nav button{padding:0 6px;font-size:12px}
 }
 .ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 62px 104px 56px!important}
 #sst{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;display:none}
+ /* Documente: titlu sus, două butoane egale dedesubt */
+.flh{flex-direction:column;align-items:stretch;gap:8px}
+.fbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.fbt .btn{height:42px;width:100%;font-size:14px;font-weight:600;justify-content:center;text-align:center}
+.fbt .btn.sc{background:var(--or);border-color:var(--or);color:#0a0a0a}
+.fbt .btn.sc:hover{background:var(--or);filter:brightness(1.08)}
+.fls{justify-content:flex-start}
+/* Laptop: coloane mai late și simetrice */
+@media(min-width:700px){
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 130px 170px 100px!important}
+.ct.b .h,.ct.b .l{grid-template-columns:minmax(0,1fr) 130px 170px 100px!important}
+.ct .h>div{font-size:12px}
+.ct .l>div{font-size:14px;min-height:48px}
+.ct .qty{max-width:140px;margin:0 auto}
+.ct .h>div:first-child,.ct .l>div:first-child{padding-left:14px!important}
+ }
 </style>
 </head>
 <body>
