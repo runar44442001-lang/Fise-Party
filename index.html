@@ -303,9 +303,16 @@ function initFiles(){
    try{const data=await toData(f);await setDoc(doc(filesCol),{fisaId:cur.id,field:k,name:f.name,type:data.slice(5,data.indexOf(";")),data,at:Date.now()})}catch(e){alert(f.name+": "+e.message)}
    box.querySelectorAll(".ld").forEach(x=>x.remove())}});
  document.querySelectorAll(".fls").forEach(b=>b.onclick=e=>{const d=e.target.dataset;if(d.fd){if(confirm("Ștergi fișierul?"))deleteDoc(doc(db,"fise_files",d.fd))}else if(d.open)lightbox(curFiles.find(f=>f.id===d.open))})}
-function toData(f){return new Promise((res,rej)=>{
+ function scanFx(c){const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height),p=d.data,h=new Array(256).fill(0),n=p.length/4;
+ for(let k=0;k<p.length;k+=4){const g=Math.round(.299*p[k]+.587*p[k+1]+.114*p[k+2]);p[k]=g;h[g]++}
+ let a=0,lo=0,hi=255;for(let v=0;v<256;v++){a+=h[v];if(a>=n*.02){lo=v;break}}
+ a=0;for(let v=0;v<256;v++){a+=h[v];if(a>=n*.75){hi=v;break}}
+ if(hi-lo<30)hi=Math.min(255,lo+30);
+ for(let k=0;k<p.length;k+=4){const g=Math.max(0,Math.min(255,(p[k]-lo)*255/(hi-lo)));p[k]=p[k+1]=p[k+2]=g}
+ x.putImageData(d,0,0)}
+function toData(f,sc){return new Promise((res,rej)=>{
  if(f.type.startsWith("image/")){const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const w=img.width,h=img.height;let s=Math.min(1,1600/Math.max(w,h)),q=.72,out="";
-  for(let t=0;t<5;t++){const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<900000)break;s*=.8;q-=.08}
+  for(let t=0;t<5;t++){const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);if(sc)scanFx(c);out=c.toDataURL("image/jpeg",q);if(out.length<900000)break;s*=.8;q-=.08}
   URL.revokeObjectURL(u);out.length<950000?res(out):rej(new Error("poza e prea mare"))};img.onerror=()=>rej(new Error("imagine invalidă"));img.src=u}
  else if(f.type==="application/pdf"){if(f.size>650000)return rej(new Error("PDF prea mare (max ~650 KB). Fă o poză în loc."));const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error("nu pot citi fișierul"));r.readAsDataURL(f)}
  else rej(new Error("doar poze sau PDF"))})}
