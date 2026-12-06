@@ -187,6 +187,7 @@ const blank=()=>({id:doc(fise).id,d:new Date().toISOString().slice(0,10),i:"16:0
 let view="hist",flt="all",qs="",cur=null,isNew=false,yr=0;
 $("#tH").onclick=()=>{view="hist";render()};
 $("#tN").onclick=()=>{cur=blank();isNew=true;view="form";render();scrollTo(0,0)};
+$("#tE").onclick=()=>{view="earnings";render()};
 $("#tP").onclick=()=>{view="prices";render()};
 $("#tB").onclick=()=>{view="hist";render()};
 function dparts(d){const m=d.match(/^(\d{4})-(\d{2})-(\d{2})?/);return m?{y:+m[1],m:+m[2],day:m[3]?+m[3]:null}:{y:0,m:0,day:null}}
