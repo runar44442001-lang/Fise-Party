@@ -240,6 +240,13 @@ function hist(){
   $("#impo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importOld(f)};
   document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{curAcc=b.dataset.acc;document.documentElement.style.setProperty("--or",curAcc);try{localStorage.setItem("fise-acc",curAcc)}catch(e){};hist()});
 }
+ let svT=null,pend=null,svSt="";
+function setSt(){const e=$("#sst");if(e)e.textContent=svSt}
+function queueSave(){if(pend&&pend!==cur)flush();pend=cur;clearTimeout(svT);svSt="Se salvează…";setSt();svT=setTimeout(flush,600)}
+async function flush(){clearTimeout(svT);const c=pend;if(!c)return;pend=null;
+ try{await setDoc(doc(db,"fise",c.id),JSON.parse(JSON.stringify(c)));if(c===cur)isNew=false;svSt=view==="form"?"Salvat ✓":""}
+ catch(e){svSt="Nu s-a salvat: "+e.message}setSt()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 function form(){
   const f=cur;if(!f.x[0])f.x[0]=SV[0][1];if(!f.x[2])f.x[2]=SV[1][1];
   $("#app").innerHTML=`<div class="sheet"><h3>${isNew?"FIȘĂ NOUĂ":"FIȘĂ PARTY"}</h3>
@@ -252,9 +259,9 @@ function form(){
   <div class="row g"><div>TIP PETRECERE</div><div><select data-k="t"><option value="VS" ${f.t==="VS"?"selected":""}>Vineri Seara &amp; WK</option><option value="LV" ${f.t==="LV"?"selected":""}>L-V</option></select></div></div>
   <div class="row g"><div>PREȚ ÎNCHIRIERE</div><div><input type="number" data-k="r" value="${rent(f)}"></div></div>
   <div class="row g"><div>PREȚ/PARTICIPANT</div><div><input type="number" data-k="pp" value="${f.pp}"></div></div>
-  <p class="note">Închirierea și prețul/participant se completează automat din tip și număr (vezi Prețuri), dar le poți modifica.</p></div>
-  <div class="sheet"><div class="ct p"><div class="h"><div>CONSUMAȚIE</div><div>Numărul băuturilor din frigider</div><div style="text-align:right">PREȚ</div><div>Băuturi luate</div><div style="text-align:right">TOTAL</div></div>
-  ${DR.map((x,i)=>(x[2]&&!(f.q[i]>0))?"":`<div class="l"><div>${x[0]}</div><div>${frCell(f,i)}</div><div>${dp(f,i)}</div><div><div class="qty"><button data-q="${i}" data-s="-1">−</button><input type="number" min="0" data-qi="${i}" value="${f.q[i]||0}"><button data-q="${i}" data-s="1">+</button></div></div><div id="dt${i}">${dp(f,i)*(f.q[i]||0)}</div></div>`).join("")}
+  <p class="note">Închirierea și prețul/participant se completează automat din tip și număr (vezi Prețuri), dar le poți modifica. Totul se salvează automat.</p></div>
+  <div class="sheet"><div class="ct p"><div class="h"><div>CONSUMAȚIE</div><div>Băuturi în frigider</div><div>Băuturi luate</div><div style="text-align:right">TOTAL</div></div>
+  ${DR.map((x,i)=>(x[2]&&!(f.q[i]>0))?"":`<div class="l"><div>${x[0]}</div><div>${frCell(f,i)}</div><div><div class="qty"><button data-q="${i}" data-s="-1">−</button><input type="number" min="0" data-qi="${i}" value="${f.q[i]||0}"><button data-q="${i}" data-s="1">+</button></div></div><div id="dt${i}">${dp(f,i)*(f.q[i]||0)}</div></div>`).join("")}
   <div class="tot"><span>TOTAL</span><span id="td"></span></div></div></div>
   <div class="sheet"><div class="ct b"><div class="h"><div>SERVICII EXTRA</div><div>PREȚ</div><div>BUCĂȚI</div><div style="text-align:right">TOTAL</div></div>
   ${["FOTOGRAF","BALOANE HELIU"].map((n,j)=>`<div class="l"><div>${n}</div><div><input class="priceinp" type="number" min="0" data-x="${2*j}" value="${f.x[2*j]||0}"></div><div><div class="qty"><button data-xq="${2*j+1}" data-s="-1">−</button><input type="number" min="0" data-x="${2*j+1}" value="${f.x[2*j+1]||0}"><button data-xq="${2*j+1}" data-s="1">+</button></div></div><div id="xt${j}"></div></div>`).join("")}
@@ -263,25 +270,24 @@ function form(){
   <div class="row gr"><div>din care avans achitat</div><div><input type="number" min="0" data-k="a" value="${f.a}"></div></div>
   <div class="row gr rest"><div class="huge">REST DE PLATĂ</div><div class="huge" id="tr" style="justify-content:flex-end"></div></div></div>
   ${filesHTML()}
-  <div class="actions"><button class="pri" id="sv">Salvează</button><button id="dp">Duplică</button><button onclick="window.print()">Printează</button><span class="sp"></span>${isNew?"":'<button class="dng" id="dl">Șterge</button>'}<button id="bk">Înapoi</button></div>`;
+  <div class="actions"><button onclick="window.print()">Printează</button><span class="sp"></span><button class="dng" id="dl">Șterge</button></div>`;
   const upd=()=>{DR.forEach((x,i)=>{const el=$("#dt"+i);if(el)el.textContent=dp(cur,i)*(+cur.q[i]||0)});
     [0,1].forEach(j=>$("#xt"+j).textContent=(+cur.x[2*j]||0)*(+cur.x[2*j+1]||0));
     $("#td").textContent=fmt(drinksTot(cur));$("#te").textContent=fmt(extraTot(cur));$("#tg").textContent=fmt(total(cur));$("#tr").textContent=fmt(rest(cur))};
+  const ch=()=>{upd();queueSave()};
   upd();
   document.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{const k=e.dataset.k;
     if(k==="r"){cur.r=+e.value}else if(["p","pp","a"].includes(k)){cur[k]=+e.value}else cur[k]=e.value;
-    if(k==="z"){delete cur.fr;form();return}
-    if(k==="p"){cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}upd()});
+    if(k==="z"){delete cur.fr;queueSave();form();return}
+    if(k==="p"){cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}ch()});
   document.querySelectorAll("[data-fr]").forEach(e=>{
-    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value)};
+    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value);queueSave()};
     e.onchange=()=>{if(e.value==="")e.value=FRIG[cur.z]?.[e.dataset.fr]??""}});
-  document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;upd()});
-  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];upd()});
-  document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];upd()});
-  $("#sv").onclick=async()=>{const b=$("#sv");b.disabled=true;b.textContent="Se salvează…";try{await setDoc(doc(db,"fise",cur.id),JSON.parse(JSON.stringify(cur)));isNew=false;view="hist";render()}catch(e){alert("Nu s-a salvat: "+e.message);b.disabled=false;b.textContent="Salvează"}};
-  $("#dp").onclick=()=>{cur=JSON.parse(JSON.stringify(cur));cur.id=doc(fise).id;cur.n="";cur.s="";cur.a=500;delete cur.fr;isNew=true;form();scrollTo(0,0)};
-  $("#bk").onclick=()=>{if(isNew)curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()};
-  if($("#dl"))$("#dl").onclick=()=>{if(confirm("Ștergi această fișă?")){deleteDoc(doc(db,"fise",cur.id));curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()}};
+  document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;ch()});
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];ch()});
+  document.querySelectorAll("[data-qi]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.qi]=Math.max(0,+e.value||0);ch()});
+  document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];ch()});
+  $("#dl").onclick=()=>{if(confirm("Ștergi această fișă?")){clearTimeout(svT);pend=null;deleteDoc(doc(db,"fise",cur.id));curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()}};
   initFiles();
 }
 const FL=[["bon","Bon comandă mâncare"],["cert","Certificat de conformitate"]];
