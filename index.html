@@ -217,6 +217,7 @@ function dparts(d){const m=d.match(/^(\d{4})-(\d{2})-(\d{2})?/);return m?{y:+m[1
 function render(){const fv=view==="form";if(!fv){flush();svSt=""}
 $("#tB").style.display=fv?"inline-flex":"none";$("nav").style.display=fv?"none":"flex";$("#sst").style.display=fv?"block":"none";setSt();
 if(!fv&&unsubF){unsubF();unsubF=null;filesFor=null;curFiles=[]}
+if(!fv&&unsubD){unsubD();unsubD=null;docFor=null}
 $("#tH").classList.toggle("on",view==="hist");$("#tP").classList.toggle("on",view==="prices");$("#tE").classList.toggle("on",view==="earnings");$("#tN").classList.toggle("on",fv&&isNew);view==="hist"?hist():view==="prices"?prices():view==="earnings"?earnings():form()}
 function prices(){const w=PR.wd,e=PR.we;
 $("#app").innerHTML=`<div class="sheet"><h3>PREȚURI PARTY</h3><table class="pt">
