@@ -296,9 +296,11 @@ function form(){
   <div class="row gr rest"><div class="huge">REST DE PLATĂ</div><div class="huge" id="tr" style="justify-content:flex-end"></div></div></div>
   ${filesHTML()}
   <div class="actions"><button onclick="window.print()">Printează</button><span class="sp"></span><button class="dng" id="dl">Șterge</button></div>`;
-  const upd=()=>{DR.forEach((x,i)=>{const el=$("#dt"+i);if(el)el.textContent=dp(cur,i)*(+cur.q[i]||0)});
+    const upd=()=>{DR.forEach((x,i)=>{const el=$("#dt"+i);if(el)el.textContent=+cur.q[i]||0});
+    document.querySelectorAll("[data-ri]").forEach(e=>{if(document.activeElement!==e)e.value=frv(cur,e.dataset.ri)-(+cur.q[e.dataset.ri]||0)});
+    $("#tdc").textContent=cnt(cur)+" buc · "+fmt(drinksTot(cur));
     [0,1].forEach(j=>$("#xt"+j).textContent=(+cur.x[2*j]||0)*(+cur.x[2*j+1]||0));
-    $("#td").textContent=fmt(drinksTot(cur));$("#te").textContent=fmt(extraTot(cur));$("#tg").textContent=fmt(total(cur));$("#tr").textContent=fmt(rest(cur))};
+    $("#td").textContent=cnt(cur)+" buc · "+fmt(drinksTot(cur));$("#te").textContent=fmt(extraTot(cur));$("#tg").textContent=fmt(total(cur));$("#tr").textContent=fmt(rest(cur))};
   const ch=()=>{upd();queueSave()};
   upd();
   document.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{const k=e.dataset.k;
