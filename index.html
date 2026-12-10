@@ -171,7 +171,14 @@ const INTS=["10:00-13:00","12:00-15:00","14:00-17:00","16:00-19:00","18:00-21:00
 const FRIG={
 Adventure:[36,21,14,14,7,14,16,null,18,18,null,null,null],
 Mystery:[36,21,7,14,7,7,16,null,18,18,null,null,null]};
-const frCell=(f,i)=>i>12||i===10?"—":`<input class="fr" type="number" min="0" data-fr="${i}" value="${f.fr?.[i]??FRIG[f.z]?.[i]??""}">`;
+const hasFr=i=>i<=12&&i!==10;
+const frRaw=(f,i)=>f.fr?.[i]??FRIG[f.z]?.[i];
+const frv=(f,i)=>Math.max(+frRaw(f,i)||0,+f.q[i]||0);
+const cnt=f=>f.q.reduce((a,v)=>a+(+v||0),0);
+const drRow=(f,i)=>{const x=DR[i],q=+f.q[i]||0;if(x[2]&&!(q>0))return"";
+ if(!hasFr(i))return `<div class="l"><div>${x[0]}</div><div>—</div><div><div class="qty"><button data-q="${i}" data-s="-1">−</button><input type="number" min="0" data-qi="${i}" value="${q}"><button data-q="${i}" data-s="1">+</button></div></div><div id="dt${i}">${q}</div></div>`;
+ const raw=frRaw(f,i);
+ return `<div class="l"><div>${x[0]}</div><div><input class="fr" type="number" min="0" data-fr="${i}" value="${raw==null&&!q?"":frv(f,i)}"></div><div><div class="qty"><button data-rm="${i}" data-s="-1">−</button><input type="number" min="0" data-ri="${i}" value="${frv(f,i)-q}"><button data-rm="${i}" data-s="1">+</button></div></div><div id="dt${i}">${q}</div></div>`};
 let unsubF=null,filesFor=null,curFiles=[];
 let S=[],loaded=false,dbErr=CFG_OK?null:"Firebase nu e configurat încă: pune cheile proiectului tău în index.html.";
 if(CFG_OK)onSnapshot(fise,snap=>{S=snap.docs.map(d=>({...d.data(),id:d.id}));loaded=true;dbErr=null;if(view==="hist")hist()},
