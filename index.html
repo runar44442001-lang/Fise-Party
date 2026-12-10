@@ -271,6 +271,31 @@ async function flush(){clearTimeout(svT);const c=pend;if(!c)return;pend=null;
  try{await setDoc(doc(db,"fise",c.id),JSON.parse(JSON.stringify(c)));if(c===cur)isNew=false;svSt=view==="form"?"Salvat ✓":""}
  catch(e){svSt="Nu s-a salvat: "+e.message}setSt()}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+ let unsubD=null,docFor=null;
+const norm=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,c)=>(a[c]=v[c],a),{}):v);
+function applyRemote(r,id){
+  const ae=document.activeElement;let sel=null;
+  if(ae&&ae.closest&&ae.closest("#app")){
+    const a=["data-k","data-fr","data-ri","data-qi","data-x"].find(n=>ae.hasAttribute(n));
+    if(a)sel={a,v:ae.getAttribute(a),s:ae.selectionStart,e:ae.selectionEnd}}
+  const y=window.scrollY;
+  Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,r,{id});
+  form();scrollTo(0,y);
+  if(sel){const el=document.querySelector(`[${sel.a}="${sel.v}"]`);
+    if(el){el.focus();try{el.setSelectionRange(sel.s,sel.e)}catch(e){}}}
+  svSt="Actualizat de pe alt dispozitiv";setSt()}
+function watchDoc(){
+  if(docFor===cur.id)return;
+  unsubD&&unsubD();docFor=cur.id;
+  unsubD=onSnapshot(doc(db,"fise",cur.id),snap=>{
+    if(view!=="form")return;
+    if(!snap.exists()){
+      if(!isNew&&!pend&&!snap.metadata.fromCache){alert("Fișa a fost ștearsă de pe alt dispozitiv.");view="hist";render()}
+      return}
+    if(snap.metadata.hasPendingWrites||pend)return;
+    const r=snap.data();
+    if(norm({...r,id:snap.id})===norm(cur))return;
+    applyRemote(r,snap.id)})}
 function form(){
   const f=cur;if(!f.x[0])f.x[0]=SV[0][1];if(!f.x[2])f.x[2]=SV[1][1];
   $("#app").innerHTML=`<div class="sheet"><h3>${isNew?"FIȘĂ NOUĂ":"FIȘĂ PARTY"}</h3>
