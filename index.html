@@ -292,7 +292,7 @@ function form(){
   <div class="tot"><span>TOTAL</span><span id="te"></span></div></div></div>
   <div class="sheet"><div class="row gr"><div>Băuturi de achitat</div><div id="tdc" style="justify-content:flex-end;font-weight:600"></div></div>
   <div class="row gr"><div class="big">TOTAL GENERAL</div><div class="big" id="tg" style="justify-content:flex-end;font-weight:700"></div></div>
-  <div class="row gr"><div>din care avans achitat</div><div><input type="number" min="0" data-k="a" value="${f.a}"></div></div>
+   <div class="row gr"><div class="big" style="font-size:13px;font-weight:500">din care avans achitat</div><div style="justify-content:flex-end;gap:6px"><input type="number" min="0" data-k="a" value="${f.a}" style="text-align:right;font-weight:700;font-size:16px;width:110px;flex:none"><span class="big" style="font-weight:700">RON</span></div></div>
   <div class="row gr rest"><div class="huge">REST DE PLATĂ</div><div class="huge" id="tr" style="justify-content:flex-end"></div></div></div>
   ${filesHTML()}
   <div class="actions"><button onclick="window.print()">Printează</button><span class="sp"></span><button class="dng" id="dl">Șterge</button></div>`;
