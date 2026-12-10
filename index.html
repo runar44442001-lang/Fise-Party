@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0813f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fișe Party">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Trapped – Fișe Party</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+color-scheme:dark;
+--or:#e0813f /* <<< CULOAREA ACCENT: schimbă doar codul de aici (sau din aplicație, jos în Istoric) */;
+--bg:#0a0a0a;--card:#111111;--sub:#1a1a1a;--ink:#fafafa;--mut:#a3a3a3;--line:#262626;--ring:color-mix(in srgb,var(--or) 45%,transparent);--r:12px;
+--lg:url(data:image/png;base64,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)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.logo{height:24px;width:141px;background:var(--or);-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+button,.btn{font:inherit;font-weight:500;height:38px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+button:hover,.btn:hover{background:var(--sub)}
+button:focus-visible,.btn:focus-within{outline:none;box-shadow:0 0 0 3px var(--ring)}
+button.pri{background:var(--or);border-color:var(--or);color:#0a0a0a;font-weight:600}
+button.pri:hover{background:var(--or);filter:brightness(1.08)}
+button.dng{color:#f87171;border-color:#f8717144}
+button:disabled{opacity:.6;cursor:default}
+nav button{height:32px;padding:0 9px;font-size:13px;white-space:nowrap}
+.logo{height:20px!important;width:117px!important}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+nav button:not(.pri){border-color:transparent;color:var(--mut)}
+nav button.on:not(.pri){background:var(--sub);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chips button{white-space:nowrap;height:30px;padding:0 12px;font-size:13px;border-radius:999px;color:var(--mut)}
+.chips button.on{background:var(--or);border-color:var(--or);color:#0a0a0a;font-weight:600}
+input,select{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0;height:38px}
+input:focus,select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px var(--ring)}
+select option{background:#111;color:#fafafa}
+.search{margin-bottom:10px;background:var(--card)}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.item:hover{border-color:#525252}
+.item .dt{min-width:46px;text-align:center;background:var(--sub);border:1px solid var(--line);color:var(--or);border-radius:10px;padding:4px 0;font-weight:700;line-height:1.15}
+.item .dt small{display:block;font-weight:500;font-size:11px;color:var(--mut);text-transform:uppercase}
+.item .mid{flex:1;min-width:0}.item .mid b,.item .mid span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .mid b{font-weight:600}.item .mid span{color:var(--mut);font-size:13px}
+.item .sum{text-align:right;flex:none;white-space:nowrap}.item .sum small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.item .sum .rest{display:block;font-size:18px;font-weight:800;color:var(--or)}
+.tag{font-size:11px;background:var(--sub);border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:500}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.sheet h3{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mut)}
+.row{display:grid;grid-template-columns:42% 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.row>div{padding:4px 10px;display:flex;align-items:center;min-height:40px}
+.row>div:first-child{background:var(--sub);color:var(--mut);font-weight:500;font-size:13px}
+.row input,.row select{border:0;background:transparent;height:34px;padding:0 4px;box-shadow:none}
+.row input:focus,.row select:focus{box-shadow:none;outline:1px solid var(--or);outline-offset:-1px;border-radius:4px}
+.ct{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ct .h,.ct .l{display:grid;grid-template-columns:minmax(0,1fr) 76px 100px 82px;align-items:center}
+.ct.b .h,.ct.b .l{grid-template-columns:minmax(0,1fr) 78px 100px 82px}
+.ct .h{font-weight:600;font-size:11px;letter-spacing:.06em;background:var(--sub);color:var(--mut)}
+.ct .h>div,.ct .l>div{padding:6px 4px}
+.ct .l>div:first-child,.ct .h>div:first-child{padding-left:10px}
+.ct .l{border-top:1px solid var(--line)}
+.ct .l>div:nth-child(2),.ct .l>div:nth-child(3){text-align:right}
+.ct .l>div:last-child{text-align:right;padding-right:8px}
+.qty{display:flex;align-items:center;gap:2px;width:100%;background:transparent;border:1px solid var(--line);border-radius:8px}
+.qty button{padding:0;width:28px;height:30px;border:0;background:transparent;color:var(--or);font-size:17px;border-radius:6px}
+.qty input{flex:1;width:0;min-width:0;text-align:center;padding:4px 0;border:0;background:transparent;height:30px;box-shadow:none}
+.tot{display:flex;justify-content:space-between;font-weight:600;padding:8px 10px;border-top:1px solid var(--line);background:var(--sub)}
+.tot span:last-child{color:var(--or)}
+.big{font-size:16px;font-weight:600}
+.huge{font-size:26px;font-weight:800;line-height:1.1}
+.row.rest>div{background:var(--or)!important;color:#0a0a0a!important;min-height:52px}.row.rest>div:first-child{font-size:15px;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.actions .sp{flex:1}
+.priceinp{width:100%;text-align:right;padding:4px 6px;height:32px}
+.note{color:var(--mut);font-size:12px;margin:8px 2px}
+.empty{text-align:center;color:var(--mut);padding:30px}
+.pt{width:100%;border-collapse:collapse;text-align:center;border:1px solid var(--line);border-radius:8px}
+.pt td,.pt th{border:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.pt th{background:var(--sub);font-size:14px}.pt td:first-child,.pt th:first-child{font-weight:600;background:var(--sub);color:var(--mut);font-size:13px}
+.pt small{display:block;font-weight:400;color:var(--mut)}.pt .red{color:var(--or);font-size:12px;display:block;margin-top:4px;font-weight:600}
+.pt .pr{font-size:18px;color:var(--or);font-weight:700}
+.pl{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.pl:last-child{border-bottom:0}.pl b{font-weight:600}
+.fl{margin-bottom:14px}.flh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.flb{height:32px;padding:0 10px;font-size:13px}
+.fls{display:flex;flex-wrap:wrap;gap:8px}.th{position:relative;width:84px;height:84px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000}
+.th img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.th.pdf a{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--or);font-weight:700;text-decoration:none;padding:4px}
+.th.pdf small{font-size:9px;font-weight:400;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th .x{position:absolute;top:3px;right:3px;padding:0;width:22px;height:22px;border-radius:11px;background:#000c;font-size:12px;color:#fff;border:0}
+.lb{position:fixed;inset:0;background:#000e;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}.lb img{max-width:100%;max-height:80vh}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:32px;height:32px;padding:0;border-radius:50%;border:2px solid transparent}.sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 110px 50px 100px 56px}
+.ct.p .h>div:nth-child(2),.ct.p .l>div:nth-child(2){text-align:center}
+.fr{text-align:center;height:30px;padding:0 4px}
+@media(max-width:560px){
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 40px 100px 48px}
+.ct.p .h>div:first-child,.ct.p .l>div:first-child{grid-column:1/-1}
+}
+@media print{header,.actions,.note,.chips,.sw{display:none!important}body{background:#fff;color:#000}}
+ /* Tabele */
+.ct .h,.ct .l,.ct.b .h,.ct.b .l{grid-template-columns:minmax(0,1fr) 68px 96px 52px;align-items:stretch}
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 58px 36px 96px 44px}
+.ct.p .h:not(:has(>:nth-child(5))),.ct.p .l:not(:has(>:nth-child(5))){grid-template-columns:minmax(0,1fr) 48px 96px 52px}
+.ct .h>div,.ct .l>div{grid-column:auto!important;display:flex;align-items:center;justify-content:center;text-align:center!important;min-width:0;padding:4px 2px!important}
+.ct .h>div+div,.ct .l>div+div{border-left:1px solid var(--line)}
+.ct .h>div:first-child,.ct .l>div:first-child{justify-content:flex-start;text-align:left!important;padding-left:8px!important}
+.ct .h>div{font-size:10px;letter-spacing:0;line-height:1.2;text-transform:none}
+.ct .l>div{font-size:13px;line-height:1.25;min-height:44px}
+.ct .qty{border:0;gap:0}
+.ct .qty button{width:30px;height:36px;flex:none}
+.ct input,.ct .priceinp{font-size:16px;text-align:center;height:34px;padding:0 2px}
+.ct .fr{background:var(--sub)}
+@media(max-width:560px){
+main{padding:8px}
+.sheet:has(.ct){padding:6px}
+header{gap:4px;padding:8px}
+nav{gap:0}
+nav button{padding:0 6px;font-size:12px}
+.logo{height:16px!important;width:94px!important}
+}
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 62px 104px 56px!important}
+#sst{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap;display:none}
+ /* Documente: titlu sus, două butoane egale dedesubt */
+.flh{flex-direction:column;align-items:stretch;gap:8px}
+.fbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.fbt .btn{height:42px;width:100%;font-size:14px;font-weight:600;justify-content:center;text-align:center}
+.fbt .btn.sc{background:var(--or);border-color:var(--or);color:#0a0a0a}
+.fbt .btn.sc:hover{background:var(--or);filter:brightness(1.08)}
+.fls{justify-content:flex-start}
+/* Laptop: coloane mai late și simetrice */
+@media(min-width:700px){
+.ct.p .h,.ct.p .l{grid-template-columns:minmax(0,1fr) 130px 170px 100px!important}
+.ct.b .h,.ct.b .l{grid-template-columns:minmax(0,1fr) 130px 170px 100px!important}
+.ct .h>div{font-size:12px}
+.ct .l>div{font-size:14px;min-height:48px}
+.ct .qty{max-width:140px;margin:0 auto}
+.ct .h>div:first-child,.ct .l>div:first-child{padding-left:14px!important}
+ }
+</style>
+</head>
+<body>
+<header><button id="tB" style="display:none;padding:0 12px;font-size:18px" aria-label="Înapoi">←</button><div class="logo" role="img" aria-label="TRAPPED"></div>
+<nav><button id="tH" class="on">Istoric</button><button id="tP">Prețuri</button><button id="tE">Încasări</button><button id="tN" class="pri">+ Fișă nouă</button></nav><span id="sst"></span></header>
+<main id="app"><p style="color:#a3a3a3">Se încarcă aplicația…</p></main>
+<script>
+(function(){function show(m){var a=document.getElementById("app");if(a&&!window.__fise_ok)a.innerHTML='<div style="border:1px solid #e0813f;border-radius:12px;padding:16px"><b style="color:#e0813f">Aplicația nu a pornit.</b><p style="color:#a3a3a3;font-size:13px">'+String(m).replace(/</g,"&lt;")+'</p><p style="font-size:13px">Apasă Ctrl+F5. Dacă rămâne așa, trimite o poză cu acest mesaj.</p></div>'}
+window.addEventListener("error",function(e){show(e.message||"eroare de script")});
+window.addEventListener("unhandledrejection",function(e){show(e.reason&&e.reason.message||e.reason)});
+setTimeout(function(){if(!window.__fise_ok)show("Scriptul nu a pornit în 6 secunde (fișier incomplet sau Firebase blocat).")},6000)})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyC_Dn0sJ4odHUND38NxGKNBlhqEZc1xeaY",authDomain:"fise-party.firebaseapp.com",projectId:"fise-party",storageBucket:"fise-party.firebasestorage.app",messagingSenderId:"412720693445",appId:"1:412720693445:web:4ca43b3241faffa8d5f0ac"};
+const CFG_OK=!firebaseConfig.apiKey.startsWith("PUNE");
+const db=CFG_OK?getFirestore(initializeApp(firebaseConfig)):null;
+const fise=CFG_OK?collection(db,"fise"):null;
+const filesCol=CFG_OK?collection(db,"fise_files"):null;
+const css=document.createElement("style");css.textContent=".pt ul{margin:0;padding-left:18px;text-align:left;font-weight:400;font-size:13px}.pt .pr2{display:block;font-size:18px;color:var(--or);font-weight:700}.pt small{margin-bottom:6px}";document.head.appendChild(css);
+const ACC=["#c96a2b","#d97a38","#e0813f","#e8955a","#f59e0b","#ea580c"];
+let curAcc="";try{curAcc=localStorage.getItem("fise-acc")||""}catch(e){}
+if(curAcc)document.documentElement.style.setProperty("--or",curAcc);
+const DR=[["Apa plata",8],["Apa minerala",8],["Coca cola",10],["Coca Cola Zero & Zero Zero",10],["Fanta",10],["Sprite",10],["Cappy peach",10],["Cappy grefe",10,1],["Fuzetea Peach",10],["Fuzetea Fructe Padure",10],["Fuzetea Lemon",10,1],["Scheweppes Bitter",12,1],["Scheweppes Mandarin",12,1],["Cafea",10],["Cappy orange",10,1],["Scheweppes Pink",12,1],["Cappy",10,1],["Fuzetea",10,1],["Scheweppes",12,1],["Nectar mere",10,1]];
+const MON=["Ian","Feb","Mar","Apr","Mai","Iun","Iul","Aug","Sep","Oct","Noi","Dec"];
+const MONF=["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"];
+const INTS=["10:00-13:00","12:00-15:00","14:00-17:00","16:00-19:00","18:00-21:00"];
+const FRIG={
+Adventure:[36,21,14,14,7,14,16,null,18,18,null,null,null],
+Mystery:[36,21,7,14,7,7,16,null,18,18,null,null,null]};
+const hasFr=i=>i<=12&&i!==10;
+const frRaw=(f,i)=>f.fr?.[i]??FRIG[f.z==="Ambele"?"Adventure":f.z]?.[i];
+const frv=(f,i)=>Math.max(+frRaw(f,i)||0,+f.q[i]||0);
+const cnt=f=>f.q.reduce((a,v)=>a+(+v||0),0);
+const drRow=(f,i)=>{const x=DR[i],q=+f.q[i]||0;if(x[2]&&!(q>0))return"";
+ if(!hasFr(i))return `<div class="l"><div>${x[0]}</div><div>—</div><div><div class="qty"><button data-q="${i}" data-s="-1">−</button><input type="number" min="0" data-qi="${i}" value="${q}"><button data-q="${i}" data-s="1">+</button></div></div><div id="dt${i}">${q}</div></div>`;
+ const raw=frRaw(f,i);
+ return `<div class="l"><div>${x[0]}</div><div><input class="fr" type="number" min="0" data-fr="${i}" value="${raw==null&&!q?"":frv(f,i)}"></div><div><div class="qty"><button data-rm="${i}" data-s="-1">−</button><input type="number" min="0" data-ri="${i}" value="${frv(f,i)-q}"><button data-rm="${i}" data-s="1">+</button></div></div><div id="dt${i}">${q}</div></div>`};
+let unsubF=null,filesFor=null,curFiles=[];
+let S=[],loaded=false,dbErr=CFG_OK?null:"Firebase nu e configurat încă.";
+if(CFG_OK)onSnapshot(fise,snap=>{S=snap.docs.map(d=>({...d.data(),id:d.id}));loaded=true;dbErr=null;if(view==="hist")hist()},
+ e=>{dbErr=e.message;if(view==="hist")hist()});
+async function importOld(file){
+ try{const j=JSON.parse(await file.text());if(!Array.isArray(j))throw new Error("fișierul nu conține o listă de fișe");
+ const ok=j.map((x,i)=>({...x,id:x.id||"o"+i})).filter(x=>x&&x.d&&Array.isArray(x.q)&&Array.isArray(x.x));
+ const A=ok.filter(x=>!S.some(s=>s.id===x.id));
+ if(!A.length)return alert(ok.length?"Fișele din fișier sunt deja importate.":"Nu am găsit fișe valide în fișier.");
+ if(!confirm("Importi "+A.length+" fișe"+(ok.length-A.length?" ("+(ok.length-A.length)+" există deja)":"")+"?"))return;
+ for(let i=0;i<A.length;i+=400){const b=writeBatch(db);A.slice(i,i+400).forEach(x=>b.set(doc(db,"fise",x.id),JSON.parse(JSON.stringify(x))));await b.commit()}
+ alert("Gata: "+A.length+" fișe importate.")}catch(e){alert("Eroare la import: "+e.message)}}
+const $=s=>document.querySelector(s);
+const fmt=n=>new Intl.NumberFormat("ro-RO",{minimumFractionDigits:0,maximumFractionDigits:2}).format(n)+" RON";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PR={wd:{tax:600,a:110,b:100},we:{tax:800,a:130,b:120}};
+const TB={a:75,b:85,two:190};
+const SC={one:55,two:100};
+const SV=[["Fotograf",500],["Baloane heliu",490]];
+const EV={party:"Party",team:"Teambuilding",scoala:"Școala Altfel"};
+const evOf=f=>f.e||"party";
+const startH=f=>{const m=String(f.i||"").match(/(\d{1,2})\s*:/);return m?+m[1]:12};
+const ppAuto=f=>{const e=evOf(f);
+ if(e==="team")return +f.g===2?TB.two:(startH(f)>=17?TB.b:TB.a);
+ if(e==="scoala")return +f.g===2?SC.two:SC.one;
+ return (f.t==="LV"?PR.wd:PR.we)[(+f.p||0)>=19?"b":"a"]};
+const rent=f=>evOf(f)==="party"?(f.r??(f.t==="LV"?PR.wd.tax:PR.we.tax)):(f.r??0);
+const dp=(f,i)=>f.pr&&f.pr[i]!=null?f.pr[i]:DR[i][1];
+const drinksTot=f=>DR.reduce((a,x,i)=>a+dp(f,i)*(+f.q[i]||0),0);
+const extraTot=f=>(+f.x[0]||0)*(+f.x[1]||0)+(+f.x[2]||0)*(+f.x[3]||0);
+const total=f=>rent(f)+(+f.p||0)*(+f.pp||0)+drinksTot(f)+extraTot(f);
+const rest=f=>total(f)-(+f.a||0);
+const blank=()=>({id:doc(fise).id,e:"party",d:new Date().toISOString().slice(0,10),i:"16:00-19:00",n:"",s:"",z:"",p:10,t:"VS",pp:130,q:DR.map(()=>0),x:[500,0,490,0],a:500});
+let view="hist",flt="all",qs="",cur=null,isNew=false,yr=0;
+$("#tH").onclick=()=>{view="hist";render()};
+$("#tN").onclick=()=>{cur=blank();isNew=true;view="form";render();scrollTo(0,0)};
+$("#tE").onclick=()=>{view="earnings";render()};
+$("#tP").onclick=()=>{view="prices";render()};
+$("#tB").onclick=()=>{view="hist";render()};
+function dparts(d){const m=d.match(/^(\d{4})-(\d{2})-(\d{2})?/);return m?{y:+m[1],m:+m[2],day:m[3]?+m[3]:null}:{y:0,m:0,day:null}}
+function render(){const fv=view==="form";if(!fv){flush();svSt=""}
+$("#tB").style.display=fv?"inline-flex":"none";$("nav").style.display=fv?"none":"flex";$("#sst").style.display=fv?"block":"none";setSt();
+if(!fv&&unsubF){unsubF();unsubF=null;filesFor=null;curFiles=[]}
+if(!fv&&unsubD){unsubD();unsubD=null;docFor=null}
+$("#tH").classList.toggle("on",view==="hist");$("#tP").classList.toggle("on",view==="prices");$("#tE").classList.toggle("on",view==="earnings");$("#tN").classList.toggle("on",fv&&isNew);view==="hist"?hist():view==="prices"?prices():view==="earnings"?earnings():form()}
+function prices(){const w=PR.wd,e=PR.we;
+$("#app").innerHTML=`<div class="sheet"><h3>PREȚURI PARTY</h3><table class="pt">
+<tr><th>TIP PARTY</th><th>PARTY WEEKDAY<span class="red">-20% REDUCERE FAȚĂ DE WEEKEND!</span></th><th>PARTY WEEKEND</th></tr>
+<tr><td>SE APLICĂ:</td><td>• Luni–Joi: 12.00–21.00<br>• Vineri: 12.00–15.00</td><td>• Vineri: 15.00–21.00<br>• Sâmbătă–Duminică: 10.00–21.00<br>• Sărbători legale</td></tr>
+<tr><td>TAXĂ PARTY<small>*Obligatorie</small></td><td class="pr">${w.tax} lei</td><td class="pr">${e.tax} lei</td></tr>
+<tr><td>PREȚ / COPIL<small>10–18 copii</small></td><td class="pr">${w.a} lei</td><td class="pr">${e.a} lei</td></tr>
+<tr><td>PREȚ / COPIL<small>19–32 copii</small></td><td class="pr">${w.b} lei</td><td class="pr">${e.b} lei</td></tr></table>
+<p class="note">În fișa nouă, taxa și prețul/copil se completează automat după tip și număr de participanți. Avans: 500 lei.</p></div>
+<div class="sheet"><h3>PREȚURI TEAMBUILDING · LUNI–VINERI</h3>
+<p class="note" style="font-style:italic">*Oferta NU este valabilă în zilele de Sărbători Legale &amp; Weekend. Pentru astfel de solicitări se face o ofertă personalizată.</p>
+<table class="pt">
+<tr><th>TIP EVENIMENT</th><th>1 JOC ESCAPE ROOM</th><th>2 JOCURI ESCAPE ROOM</th></tr>
+<tr><td>NR. MINIM PERSOANE</td><td>–</td><td>12 persoane</td></tr>
+<tr><td>DURATA ACTIVITATE</td><td>75 min.</td><td>3 ore</td></tr>
+<tr><td>PREȚ</td><td><span class="pr2">${TB.a} lei/pers.</span><small>Luni–Vineri 12:00–16:00</small><span class="pr2">${TB.b} lei/pers.</span><small>Luni–Vineri 17:00–20:00</small></td><td><span class="pr2">${TB.two} lei/pers.</span><small>Luni–Vineri 12:00–20:00</small></td></tr>
+<tr><td>CE INCLUDE PREȚUL</td><td><ul><li>1 Joc Escape Room / participant</li><li>Alegerea jocurilor se face cu ajutorul unui reprezentant Trapped, în funcție de preferințe și disponibilitate</li></ul></td><td><ul><li>2 Jocuri Escape Room / participant</li><li>Exclusivitatea zonei de eveniment alese</li><li>Posibilitatea servirii mesei în locație (pauză de 30–60 min. între jocuri)</li><li>Welcome Snacks</li><li>15% (Trenta, Jerry’s) sau 20% (Presto) discount la partenerii de pizza</li><li>Intermedierea serviciilor extra oferite de partenerii Trapped</li></ul></td></tr></table>
+<p class="note">Avans: 500 lei. Fără certificat de conformitate și fără baloane cu heliu.</p></div>
+<div class="sheet"><h3>PREȚURI ȘCOALA ALTFEL · PREȚ UNIC</h3>
+<p class="note">*Ofertă exclusiv pentru grupuri de <b>minimum 20 de elevi</b>, de luni până vineri, între <b>12:00–17:00</b>, cu excepția sărbătorilor legale.<br>**Pentru grupurile de copii sub 12 ani este necesară prezența unui însoțitor adult în fiecare cameră de escape room. Însoțitorii au acces gratuit.</p>
+<table class="pt">
+<tr><td>1 singur joc escape room</td><td class="pr">${SC.one} lei / elev</td></tr>
+<tr><td>2 jocuri escape room consecutive</td><td class="pr">${SC.two} lei / elev</td></tr></table>
+<p class="note">Avans: 500 lei. Fără comandă de mâncare, certificat de conformitate, fotograf sau baloane cu heliu. Se completează Fișă activitate și Diplomă (DA/NU).</p></div>
+<div class="sheet"><h3>SERVICII EXTRA</h3>${SV.map(s=>`<div class="pl"><span>${s[0]}</span><b>${s[1]} lei</b></div>`).join("")}</div>
+<div class="sheet"><h3>CONSUMAȚIE</h3>${DR.filter(x=>!x[2]).map(x=>`<div class="pl"><span>${x[0]}</span><b>${x[1]} lei</b></div>`).join("")}</div>`}
+function earnings(){
+ const years=[...new Set(S.map(f=>dparts(f.d).y))].filter(Boolean).sort((a,b)=>b-a);
+ if(!yr||!years.includes(yr))yr=years[0]||2026;
+ const byMonth=Array.from({length:12},(_,i)=>S.filter(f=>dparts(f.d).y===yr&&dparts(f.d).m===i+1).reduce((sum,f)=>sum+total(f),0));
+ const totalYear=byMonth.reduce((a,b)=>a+b,0);
+ $("#app").innerHTML=`<div class="sheet"><h3>ÎNCASĂRI · ${yr}</h3><div class="stat"><b>${fmt(totalYear)}</b><span>valoarea totală a evenimentelor în ${yr}</span></div></div>${years.length>1?`<div class="chips">${years.map(y=>`<button data-y="${y}" class="${y===yr?"on":""}">${y}</button>`).join("")}</div>`:""}<div class="sheet"><h3>ÎNCASĂRI PE LUNI · ${yr}</h3><div class="earnings">${byMonth.map((amount,i)=>`<div class="pl"><span>${MONF[i]}</span><b>${fmt(amount)}</b></div>`).join("")}</div><p class="note">Sumele reprezintă valoarea totală a evenimentelor din fiecare lună (taxă, participanți, consumație și servicii extra), conform fișelor.</p></div>`;
+ document.querySelectorAll(".chips button[data-y]").forEach(b=>b.onclick=()=>{yr=+b.dataset.y;earnings()});
+}
+function hist(){
+  const years=[...new Set(S.map(f=>dparts(f.d).y))].filter(Boolean).sort((a,b)=>b-a);
+  if(!yr||!years.includes(yr))yr=years[0]||2026;
+  const inY=S.filter(f=>dparts(f.d).y===yr);
+  const months=[...new Set(inY.map(f=>dparts(f.d).m))].sort((a,b)=>a-b);
+  let L=inY.filter(f=>(flt==="all"||dparts(f.d).m==flt)&&(!qs||(f.n+" "+f.s).toLowerCase().includes(qs.toLowerCase())));
+  L.sort((a,b)=>b.d<a.d?-1:1);
+  const pp=L.reduce((a,f)=>a+(+f.p||0),0);
+  const tagOf=f=>{const e=evOf(f);return e==="team"?'<span class="tag" style="display:inline">Team</span>':e==="scoala"?'<span class="tag" style="display:inline">Școală</span>':f.t==="LV"?'<span class="tag" style="display:inline">L-V</span>':""};
+  $("#app").innerHTML=`<div class="stats"><div class="stat"><b>${L.length}</b><span>evenimente</span></div><div class="stat"><b>${pp}</b><span>participanți</span></div></div>
+  ${years.length>1?`<div class="chips">${years.map(y=>`<button data-y="${y}" class="${y===yr?"on":""}">${y}</button>`).join("")}</div>`:""}
+  <div class="chips"><button data-m="all" class="${flt==="all"?"on":""}">Tot ${yr}</button>${months.map(m=>`<button data-m="${m}" class="${flt==m?"on":""}">${MONF[m-1].slice(0,3)}</button>`).join("")}</div>
+  <input class="search" id="q" placeholder="Caută după nume sau sărbătorit…" value="${esc(qs)}">
+  ${L.map(f=>{const p=dparts(f.d);return `<div class="item" data-id="${f.id}"><div class="dt">${p.day??"?"}<small>${MON[p.m-1]||""}</small></div><div class="mid"><b>${esc(f.n)||"(fără nume)"}${tagOf(f)}</b><span>${f.s?esc(f.s)+" · ":""}${f.p} part. · ${esc(f.i)||"interval necompletat"}${f.z?" · "+esc(f.z):""}</span></div><div class="sum"><span class="rest">${fmt(rest(f))}</span><small>rest de plată · din ${fmt(total(f))}</small></div></div>`}).join("")||'<div class="empty">Nicio fișă găsită.</div>'}
+  ${dbErr?`<div class="sheet"><b style="color:var(--or)">Nu pot accesa baza de date.</b><p class="note">${esc(dbErr)}<br>Verifică regulile Firestore pentru colecția „fise".</p></div>`:!loaded?'<p class="note">Se încarcă…</p>':""}
+  <div class="sheet"><h3>CULOARE ACCENT</h3><div class="sw">${ACC.map(c=>`<button data-acc="${c}" style="background:${c}" class="${c===curAcc?"on":""}" aria-label="${c}"></button>`).join("")}</div><p class="note">Se salvează pe acest dispozitiv.</p></div>
+  <div class="actions"><button id="exp">Export backup</button><label class="btn">Importă istoric din fișier<input type="file" id="impo" accept=".json" hidden></label></div>
+  <p class="note">Datele sunt salvate online și se văd la toți, în timp real.</p>`;
+  document.querySelectorAll(".chips button[data-y]").forEach(b=>b.onclick=()=>{yr=+b.dataset.y;flt="all";hist()});
+  document.querySelectorAll(".chips button[data-m]").forEach(b=>b.onclick=()=>{flt=b.dataset.m;hist()});
+  $("#q").oninput=e=>{qs=e.target.value;const p=e.target.selectionStart;hist();const q=$("#q");q.focus();q.setSelectionRange(p,p)};
+  document.querySelectorAll(".item").forEach(i=>i.onclick=()=>{cur=JSON.parse(JSON.stringify(S.find(f=>f.id===i.dataset.id)));isNew=false;view="form";render();scrollTo(0,0)});
+  $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="fise-party-backup.json";a.click()};
+  $("#impo").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importOld(f)};
+  document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{curAcc=b.dataset.acc;document.documentElement.style.setProperty("--or",curAcc);try{localStorage.setItem("fise-acc",curAcc)}catch(e){};hist()});
+}
+let svT=null,pend=null,svSt="";
+function setSt(){const e=$("#sst");if(e)e.textContent=svSt}
+function queueSave(){if(pend&&pend!==cur)flush();pend=cur;clearTimeout(svT);svSt="Se salvează…";setSt();svT=setTimeout(flush,600)}
+async function flush(){clearTimeout(svT);const c=pend;if(!c)return;pend=null;
+ try{await setDoc(doc(db,"fise",c.id),JSON.parse(JSON.stringify(c)));if(c===cur)isNew=false;svSt=view==="form"?"Salvat ✓":""}
+ catch(e){svSt="Nu s-a salvat: "+e.message}setSt()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+let unsubD=null,docFor=null;
+const norm=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,c)=>(a[c]=v[c],a),{}):v);
+function applyRemote(r,id){
+  const ae=document.activeElement;let sel=null;
+  if(ae&&ae.closest&&ae.closest("#app")){
+    const a=["data-k","data-fr","data-ri","data-qi","data-x"].find(n=>ae.hasAttribute(n));
+    if(a)sel={a,v:ae.getAttribute(a),s:ae.selectionStart,e:ae.selectionEnd}}
+  const y=window.scrollY;
+  Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,r,{id});
+  form();scrollTo(0,y);
+  if(sel){const el=document.querySelector(`[${sel.a}="${sel.v}"]`);
+    if(el){el.focus();try{el.setSelectionRange(sel.s,sel.e)}catch(e){}}}
+  svSt="Actualizat de pe alt dispozitiv";setSt()}
+function watchDoc(){
+  if(docFor===cur.id)return;
+  unsubD&&unsubD();docFor=cur.id;
+  unsubD=onSnapshot(doc(db,"fise",cur.id),snap=>{
+    if(view!=="form")return;
+    if(!snap.exists()){
+      if(!isNew&&!pend&&!snap.metadata.fromCache){alert("Fișa a fost ștearsă de pe alt dispozitiv.");view="hist";render()}
+      return}
+    if(snap.metadata.hasPendingWrites||pend)return;
+    const r=snap.data();
+    if(norm({...r,id:snap.id})===norm(cur))return;
+    applyRemote(r,snap.id)})}
+function switchEv(){const e=evOf(cur);delete cur.r;cur.g=cur.g||"1";
+ if(e==="scoala"){cur.x[1]=0;cur.x[3]=0;cur.fa=cur.fa||"NU";cur.dip=cur.dip||"NU"}
+ if(e==="team")cur.x[3]=0;
+ cur.pp=ppAuto(cur)}
+function form(){
+  const f=cur,ev=evOf(f),isP=ev==="party",isT=ev==="team",isS=ev==="scoala";
+  if(!f.x[0])f.x[0]=SV[0][1];if(!f.x[2])f.x[2]=SV[1][1];
+  const nsv=isP?2:isT?1:0;
+  const sel=(k,opts,v)=>`<select data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${String(v)===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>`;
+  const row=(l,c)=>`<div class="row"><div>${l}</div><div>${c}</div></div>`;
+  const YN=[["NU","NU"],["DA","DA"]];
+  const note=isP?"Închirierea și prețul/participant se completează automat din tip și număr (vezi Prețuri), dar le poți modifica.":isT?"Teambuilding: doar Luni–Vineri. Prețul/participant se completează automat după jocuri și interval (2 jocuri: minim 12 persoane).":"Școala Altfel: minim 20 elevi, Luni–Vineri 12:00–17:00. Însoțitorii intră gratuit. Prețul/elev se completează automat.";
+  $("#app").innerHTML=`<div class="sheet"><h3>${isNew?"FIȘĂ NOUĂ":"FIȘĂ "+EV[ev].toUpperCase()}</h3>
+  ${row("EVENIMENT",sel("e",[["party","Party"],["team","Teambuilding"],["scoala","Școala Altfel"]],ev))}
+  ${row("DATA",`<input type="date" data-k="d" value="${/^\d{4}-\d{2}-\d{2}$/.test(f.d)?f.d:""}">`)}
+  ${row("INTERVAL",`<input list="ints" data-k="i" value="${esc(f.i)}" placeholder="ex. 16:00-19:00"><datalist id="ints">${INTS.map(i=>`<option value="${i}">`).join("")}</datalist>`)}
+  ${row("NUME",`<input data-k="n" value="${esc(f.n)}">`)}
+  ${row(isP?"NUME SĂRBĂTORIT":isT?"COMPANIE":"ȘCOALA / CLASA",`<input data-k="s" value="${esc(f.s)}">`)}
+  ${row("ZONA DE PARTY",sel("z",[["","Alege zona"],["Adventure","Adventure"],["Mystery","Mystery"],...(isP?[]:[["Ambele","Camere din ambele zone"]])],f.z||""))}
+  ${row(isS?"NR. ELEVI PLĂTITORI":"NR. PARTICIPANȚI PLĂTITORI",`<input type="number" min="0" data-k="p" value="${f.p}">`)}
+  ${isP?row("TIP PETRECERE",sel("t",[["VS","Vineri Seara &amp; WK"],["LV","L-V"]],f.t))+row("PREȚ ÎNCHIRIERE",`<input type="number" data-k="r" value="${rent(f)}">`):row("NR. JOCURI ESCAPE ROOM",sel("g",[["1","1 joc"],["2","2 jocuri"]],String(f.g||"1")))}
+  ${row(isS?"PREȚ/ELEV":"PREȚ/PARTICIPANT",`<input type="number" data-k="pp" value="${f.pp}">`)}
+  ${isS?row("FIȘĂ ACTIVITATE",sel("fa",YN,f.fa||"NU"))+row("DIPLOMĂ",sel("dip",YN,f.dip||"NU")):""}
+  <p class="note">${note} Totul se salvează automat.</p></div>
+  <div class="sheet"><div class="ct p"><div class="h"><div>CONSUMAȚIE</div><div>Băuturi în frigider</div><div>Băuturi rămase</div><div>Băuturi de achitat</div></div>
+  ${DR.map((x,i)=>drRow(f,i)).join("")}
+  <div class="tot"><span>TOTAL BĂUTURI DE ACHITAT</span><span id="td"></span></div></div></div>
+  ${nsv?`<div class="sheet"><div class="ct b"><div class="h"><div>SERVICII EXTRA</div><div>PREȚ</div><div>BUCĂȚI</div><div style="text-align:right">TOTAL</div></div>
+  ${["FOTOGRAF","BALOANE HELIU"].slice(0,nsv).map((n,j)=>`<div class="l"><div>${n}</div><div><input class="priceinp" type="number" min="0" data-x="${2*j}" value="${f.x[2*j]||0}"></div><div><div class="qty"><button data-xq="${2*j+1}" data-s="-1">−</button><input type="number" min="0" data-x="${2*j+1}" value="${f.x[2*j+1]||0}"><button data-xq="${2*j+1}" data-s="1">+</button></div></div><div id="xt${j}"></div></div>`).join("")}
+  <div class="tot"><span>TOTAL</span><span id="te"></span></div></div></div>`:""}
+  <div class="sheet"><div class="row gr"><div>Băuturi de achitat</div><div id="tdc" style="justify-content:flex-end;font-weight:600"></div></div>
+  <div class="row gr"><div class="big">TOTAL GENERAL</div><div class="big" id="tg" style="justify-content:flex-end;font-weight:700"></div></div>
+  <div class="row gr"><div class="big" style="font-size:13px;font-weight:500">din care avans achitat</div><div style="justify-content:flex-end;gap:6px"><input type="number" min="0" data-k="a" value="${f.a}" style="text-align:right;font-weight:700;font-size:16px;width:110px;flex:none"><span class="big" style="font-weight:700">RON</span></div></div>
+  <div class="row gr rest"><div class="huge">REST DE PLATĂ</div><div class="huge" id="tr" style="justify-content:flex-end"></div></div></div>
+  ${filesHTML()}
+  <div class="actions"><button onclick="window.print()">Printează</button><span class="sp"></span><button class="dng" id="dl">Șterge</button></div>`;
+  const T=(s,v)=>{const el=$(s);if(el)el.textContent=v};
+  const upd=()=>{DR.forEach((x,i)=>T("#dt"+i,+cur.q[i]||0));
+    document.querySelectorAll("[data-ri]").forEach(e=>{if(document.activeElement!==e)e.value=frv(cur,e.dataset.ri)-(+cur.q[e.dataset.ri]||0)});
+    T("#tdc",cnt(cur)+" buc · "+fmt(drinksTot(cur)));
+    [0,1].forEach(j=>T("#xt"+j,(+cur.x[2*j]||0)*(+cur.x[2*j+1]||0)));
+    T("#td",cnt(cur)+" buc · "+fmt(drinksTot(cur)));T("#te",fmt(extraTot(cur)));T("#tg",fmt(total(cur)));T("#tr",fmt(rest(cur)))};
+  const ch=()=>{upd();queueSave()};
+  upd();
+  document.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{const k=e.dataset.k;
+    if(k==="r"){cur.r=+e.value}else if(["p","pp","a"].includes(k)){cur[k]=+e.value}else cur[k]=e.value;
+    if(k==="z"){delete cur.fr;queueSave();form();return}
+    if(k==="e"){switchEv();queueSave();form();return}
+    const ev2=evOf(cur);
+    if(k==="p"||k==="t"||k==="g"||(k==="i"&&ev2==="team")){
+      if(k==="t"){delete cur.r;const ri=document.querySelector('[data-k="r"]');if(ri)ri.value=rent(cur)}
+      cur.pp=ppAuto(cur);const pi=document.querySelector('[data-k="pp"]');if(pi)pi.value=cur.pp}
+    ch()});
+  document.querySelectorAll("[data-fr]").forEach(e=>{
+    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value);ch()};
+    e.onchange=()=>{const i=e.dataset.fr,r=frRaw(cur,i);e.value=(r==null&&!(+cur.q[i]))?"":frv(cur,i)}});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const i=b.dataset.rm,ef=frv(cur,i),rem=ef-(+cur.q[i]||0),n=Math.min(ef,Math.max(0,rem+ +b.dataset.s));cur.q[i]=ef-n;ch()});
+  document.querySelectorAll("[data-ri]").forEach(e=>e.oninput=()=>{const i=e.dataset.ri,ef=frv(cur,i),n=Math.min(ef,Math.max(0,+e.value||0));cur.q[i]=ef-n;ch()});
+  document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;ch()});
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];ch()});
+  document.querySelectorAll("[data-qi]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.qi]=Math.max(0,+e.value||0);ch()});
+  document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];ch()});
+  $("#dl").onclick=()=>{if(confirm("Ștergi această fișă?")){clearTimeout(svT);pend=null;deleteDoc(doc(db,"fise",cur.id));curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()}};
+  initFiles();
+  watchDoc();
+}
+const FLALL=[["bon","Bon comandă mâncare"],["cert","Certificat de conformitate"]];
+const FL=()=>{const e=evOf(cur);return e==="party"?FLALL:e==="team"?[FLALL[0]]:[]};
+function filesHTML(){const L=FL();if(!L.length)return"";return `<div class="sheet"><h3>DOCUMENTE</h3>${L.map(([k,t])=>`<div class="fl"><div class="flh"><b>${t}</b><div class="fbt"><label class="btn sc">Scanează<input type="file" accept="image/*" capture="environment" hidden data-ff="${k}" data-sc="1"></label><label class="btn">Încarcă fișier<input type="file" accept="image/*,application/pdf" multiple hidden data-ff="${k}"></label></div></div><div class="fls" id="fl-${k}"></div></div>`).join("")}<p class="note">„Scanează” deschide camera și curăță automat poza (alb-negru, contrast). Pentru mai multe pagini, apasă din nou. Se salvează automat.</p></div>`}
+function renderFiles(){FL().forEach(([k])=>{const b=$("#fl-"+k);if(!b)return;const L=curFiles.filter(f=>f.field===k).sort((a,c)=>a.at-c.at);
+ b.innerHTML=L.length?L.map(f=>f.type.startsWith("image/")?`<div class="th"><img src="${f.data}" data-open="${f.id}" alt=""><button class="x" data-fd="${f.id}">✕</button></div>`:`<div class="th pdf"><a href="${f.data}" download="${esc(f.name)}">PDF<small>${esc(f.name)}</small></a><button class="x" data-fd="${f.id}">✕</button></div>`).join(""):'<span class="note">Nimic adăugat încă.</span>'})}
+function initFiles(){
+ if(filesFor!==cur.id){unsubF&&unsubF();filesFor=cur.id;curFiles=[];
+  unsubF=onSnapshot(query(filesCol,where("fisaId","==",cur.id)),snap=>{curFiles=snap.docs.map(d=>({...d.data(),id:d.id}));renderFiles()},e=>{const b=$("#fl-bon");if(b)b.textContent="Nu pot accesa documentele: "+e.message})}
+ renderFiles();
+ document.querySelectorAll("[data-ff]").forEach(inp=>inp.onchange=async()=>{const k=inp.dataset.ff,box=$("#fl-"+k),files=[...inp.files];inp.value="";
+  for(const f of files){box.insertAdjacentHTML("beforeend",'<span class="note ld">Se încarcă…</span>');
+   try{const data=await toData(f,inp.dataset.sc);await setDoc(doc(filesCol),{fisaId:cur.id,field:k,name:f.name,type:data.slice(5,data.indexOf(";")),data,at:Date.now()});queueSave()}catch(e){alert(f.name+": "+e.message)}
+   box.querySelectorAll(".ld").forEach(x=>x.remove())}});
+ document.querySelectorAll(".fls").forEach(b=>b.onclick=e=>{const d=e.target.dataset;if(d.fd){if(confirm("Ștergi fișierul?"))deleteDoc(doc(db,"fise_files",d.fd))}else if(d.open)lightbox(curFiles.find(f=>f.id===d.open))})}
+function scanFx(c){const x=c.getContext("2d"),d=x.getImageData(0,0,c.width,c.height),p=d.data,h=new Array(256).fill(0),n=p.length/4;
+ for(let k=0;k<p.length;k+=4){const g=Math.round(.299*p[k]+.587*p[k+1]+.114*p[k+2]);p[k]=g;h[g]++}
+ let a=0,lo=0,hi=255;for(let v=0;v<256;v++){a+=h[v];if(a>=n*.02){lo=v;break}}
+ a=0;for(let v=0;v<256;v++){a+=h[v];if(a>=n*.75){hi=v;break}}
+ if(hi-lo<30)hi=Math.min(255,lo+30);
+ for(let k=0;k<p.length;k+=4){const g=Math.max(0,Math.min(255,(p[k]-lo)*255/(hi-lo)));p[k]=p[k+1]=p[k+2]=g}
+ x.putImageData(d,0,0)}
+function toData(f,sc){return new Promise((res,rej)=>{
+ if(f.type.startsWith("image/")){const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const w=img.width,h=img.height;let s=Math.min(1,1600/Math.max(w,h)),q=.72,out="";
+  for(let t=0;t<5;t++){const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);if(sc)scanFx(c);out=c.toDataURL("image/jpeg",q);if(out.length<900000)break;s*=.8;q-=.08}
+  URL.revokeObjectURL(u);out.length<950000?res(out):rej(new Error("poza e prea mare"))};img.onerror=()=>rej(new Error("imagine invalidă"));img.src=u}
+ else if(f.type==="application/pdf"){if(f.size>650000)return rej(new Error("PDF prea mare (max ~650 KB). Fă o poză în loc."));const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error("nu pot citi fișierul"));r.readAsDataURL(f)}
+ else rej(new Error("doar poze sau PDF"))})}
+function lightbox(f){if(!f)return;const d=document.createElement("div");d.className="lb";d.innerHTML=`<img src="${f.data}" alt=""><a class="btn" href="${f.data}" download="${esc(f.name)}">Descarcă</a>`;d.onclick=e=>{if(e.target.tagName!=="A")d.remove()};document.body.appendChild(d)}
+render();
+window.__fise_ok=true;
+</script>
+</body>
+</html>
