@@ -307,9 +307,11 @@ function form(){
     if(k==="r"){cur.r=+e.value}else if(["p","pp","a"].includes(k)){cur[k]=+e.value}else cur[k]=e.value;
     if(k==="z"){delete cur.fr;queueSave();form();return}
     if(k==="p"||k==="t"){if(k==="t"){delete cur.r;document.querySelector('[data-k="r"]').value=rent(cur)}cur.pp=ppAuto(cur);document.querySelector('[data-k="pp"]').value=cur.pp}ch()});
-  document.querySelectorAll("[data-fr]").forEach(e=>{
-    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value);queueSave()};
-    e.onchange=()=>{if(e.value==="")e.value=FRIG[cur.z]?.[e.dataset.fr]??""}});
+   document.querySelectorAll("[data-fr]").forEach(e=>{
+    e.oninput=()=>{cur.fr??={};const i=e.dataset.fr;if(e.value==="")delete cur.fr[i];else cur.fr[i]=Math.max(0,+e.value);ch()};
+    e.onchange=()=>{const i=e.dataset.fr,r=frRaw(cur,i);e.value=(r==null&&!(+cur.q[i]))?"":frv(cur,i)}});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{const i=b.dataset.rm,ef=frv(cur,i),rem=ef-(+cur.q[i]||0),n=Math.min(ef,Math.max(0,rem+ +b.dataset.s));cur.q[i]=ef-n;ch()});
+  document.querySelectorAll("[data-ri]").forEach(e=>e.oninput=()=>{const i=e.dataset.ri,ef=frv(cur,i),n=Math.min(ef,Math.max(0,+e.value||0));cur.q[i]=ef-n;ch()});
   document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;ch()});
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];ch()});
   document.querySelectorAll("[data-qi]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.qi]=Math.max(0,+e.value||0);ch()});
